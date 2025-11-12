@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麦道飞机历史进程 | 民航性能小学徒</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0a2463',
+                        secondary: '#3e92cc',
+                        accent: '#d8315b',
+                        light: '#f8fafc',
+                        dark: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-in': 'slideIn 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .text-shadow-lg {
+                text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #0a2463 0%, #3e92cc 100%);
+            }
+            .bg-gradient-red {
+                background: linear-gradient(135deg, #d8315b 0%, #ff6b6b 100%);
+            }
+            .timeline-item {
+                position: relative;
+            }
+            .timeline-item::before {
+                content: '';
+                position: absolute;
+                left: -25px;
+                top: 0;
+                height: 100%;
+                width: 2px;
+                background-color: #3e92cc;
+            }
+            .timeline-item::after {
+                content: '';
+                position: absolute;
+                left: -30px;
+                top: 10px;
+                height: 12px;
+                width: 12px;
+                border-radius: 50%;
+                background-color: #d8315b;
+            }
+            .timeline-item:hover::after {
+                transform: scale(1.5);
+                transition: transform 0.3s ease;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 导航栏 -->
+    <nav class="bg-primary text-white shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-5xl">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-plane text-2xl"></i>
+                <span class="text-xl font-bold">关注公众号“民航性能小学徒”</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#founders" class="hover:text-secondary transition-colors">创始人故事</a>
+                <a href="#timeline" class="hover:text-secondary transition-colors">历史时间轴</a>
+                <a href="#models" class="hover:text-secondary transition-colors">飞机型号库</a>
+                <a href="#legacy" class="hover:text-secondary transition-colors">麦道遗产</a>
+                <a href="#china-introduction" class="hover:text-secondary transition-colors">中国引进史</a>
+                <a href="#accidents" class="hover:text-secondary transition-colors">重大事故</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-2 max-w-5xl">
+                <a href="#founders" class="block py-2 hover:text-secondary transition-colors">创始人故事</a>
+                <a href="#timeline" class="block py-2 hover:text-secondary transition-colors">历史时间轴</a>
+                <a href="#models" class="block py-2 hover:text-secondary transition-colors">飞机型号库</a>
+                <a href="#legacy" class="block py-2 hover:text-secondary transition-colors">麦道遗产</a>
+                <a href="#china-introduction" class="block py-2 hover:text-secondary transition-colors">中国引进史</a>
+                <a href="#accidents" class="block py-2 hover:text-secondary transition-colors">重大事故</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="pt-16 bg-gradient-blue text-white">
+        <div class="container mx-auto px-4 py-16 md:py-24 max-w-5xl">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-shadow-lg">麦道飞机的历史进程</h1>
+                    <p class="text-xl mb-6 max-w-lg">从创立到巅峰，再到最终的合并，探索麦道公司76年的辉煌与传奇。</p>
+                    <div class="flex space-x-4">
+                        <a href="#timeline" class="bg-accent hover:bg-opacity-90 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                            <i class="fa fa-clock-o mr-2"></i>探索历史
+                        </a>
+                        <a href="#models" class="bg-white text-primary hover:bg-gray-100 px-6 py-3 rounded-lg font-medium transition-colors">
+                            <i class="fa fa-plane mr-2"></i>查看机型
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="relative">
+                        <!-- DC-10飞机图片 -->
+                        <img src="https://cdn.plnspttrs.net/22758/g-gcal-novair-mcdonnell-douglas-dc-10-10_PlanespottersNet_992680_404c02d2ea_o.jpg" alt="麦道DC-10飞机" class="rounded-lg shadow-xl w-full">
+                        <div class="absolute -bottom-4 -right-4 bg-white text-primary px-4 py-2 rounded-lg shadow-lg">
+                            <p class="font-bold">DC-10</p>
+                            <p class="text-sm">三引擎宽体客机的经典之作</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 创始人故事 -->
+    <section id="founders" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary">创始人故事</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 詹姆斯·麦克唐纳 -->
+                <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="relative h-100">
+                        <!-- 詹姆斯·麦克唐纳图片 -->
+                        <img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.N-7uPTZmK301aaLxkCZhvQHaJU?cb=ucfimgc2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="詹姆斯·麦克唐纳" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                        <h3 class="absolute bottom-4 left-4 text-2xl font-bold text-white text-shadow">詹姆斯·史密斯·麦克唐纳</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 mb-4">詹姆斯·史密斯·麦克唐纳（1899-1980）是美国航空航天工业的先驱，麦道公司的联合创始人之一。他毕业于麻省理工学院，曾在马丁飞机公司工作。</p>
+                        <p class="text-gray-700 mb-4">1928年，麦克唐纳在威斯康星州密尔沃基创建了"麦克唐纳与合作者公司"，试图制造一架供家庭使用的私人飞机。然而，1929年的经济危机使他的计划破产，公司倒闭。</p>
+                        <p class="text-gray-700">1938年，他在密苏里州的圣路易斯附近再次建立了自己的公司——麦克唐纳飞行器公司。在他的领导下，公司成为美国海军的主要飞机供应商，研制了F-4"鬼怪"II等著名战斗机。</p>
+                    </div>
+                </div>
+                
+                <!-- 唐纳德·道格拉斯 -->
+                <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="relative h-95">
+                        <!-- 唐纳德·道格拉斯图片 -->
+                        <img src="http://www.ctcns.net/Data/file/contents/2017/12/5a37e243828fa.jpg" alt="唐纳德·道格拉斯" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                        <h3 class="absolute bottom-4 left-4 text-2xl font-bold text-white text-shadow">唐纳德·威尔士·道格拉斯</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 mb-4">唐纳德·威尔士·道格拉斯（1892-1981）是美国航空工业的另一位先驱，道格拉斯飞机公司的创始人。他同样毕业于麻省理工学院，曾在马丁飞机公司担任主工程师。</p>
+                        <p class="text-gray-700 mb-4">1920年，道格拉斯在洛杉矶建立了戴维斯-道格拉斯公司。1921年，他买下了合作人的股份，将公司更名为道格拉斯飞机公司。同年，公司获得了第一份军事合同，为美国海军制造三架DT鱼雷轰炸机。</p>
+                        <p class="text-gray-700">道格拉斯公司在二战期间迅速发展，生产了近3万架飞机，包括著名的C-47运输机。战后，道格拉斯继续推出成功的机型，如DC-6、DC-7和DC-8喷气式客机，成为民用航空领域的重要参与者。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 历史时间轴 -->
+    <section id="timeline" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary">麦道历史时间轴</h2>
+            <div class="relative">
+                <!-- 时间轴线 -->
+                <div class="absolute left-0 md:left-1/2 h-full w-1 bg-secondary transform md:-translate-x-1/2"></div>
+                
+                <!-- 时间轴项目 -->
+                <div class="space-y-12">
+                    <!-- 1920-1921年 -->
+                    <div class="relative flex flex-col md:flex-row">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                                <h3 class="text-xl font-bold text-primary mb-2">道格拉斯公司成立</h3>
+                                <p class="text-gray-700">1920年，唐纳德·道格拉斯在洛杉矶建立戴维斯-道格拉斯公司。1921年，他买下了合作人的股份，将公司更名为道格拉斯飞机公司。同年，公司获得了第一份军事合同，为美国海军制造三架DT鱼雷轰炸机。</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-6 h-6 bg-accent rounded-full transform -translate-x-1/2 md:-translate-x-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12 md:mt-0 mt-6 md:mt-0">
+                            <span class="inline-block bg-primary text-white px-4 py-2 rounded-lg font-bold">1920-1921</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 1924年 -->
+                    <div class="relative flex flex-col md:flex-row">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-1 md:order-1">
+                            <span class="inline-block bg-primary text-white px-4 py-2 rounded-lg font-bold">1924</span>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-6 h-6 bg-accent rounded-full transform -translate-x-1/2 md:-translate-x-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12 order-2 md:order-2">
+                            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                                <h3 class="text-xl font-bold text-primary mb-2">首次环球飞行</h3>
+                                <p class="text-gray-700">道格拉斯飞机公司的道格拉斯世界巡航机完成了第一次环球飞行，两架飞机在六个月零六天内绕地球飞行了28945英里，展示了航空技术的巨大进步。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 1933年 -->
+                    <div class="relative flex flex-col md:flex-row">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                                <h3 class="text-xl font-bold text-primary mb-2">DC系列飞机诞生</h3>
+                                <p class="text-gray-700">1933年7月1日，道格拉斯制造的第一架商用飞机DC-1首次飞行。1934年，道格拉斯制造了商用双引擎运输机DC-2。1936年，道格拉斯推出了DC-3运输机，这种飞机被认为是飞行史上最重要的运输机之一。</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-6 h-6 bg-accent rounded-full transform -translate-x-1/2 md:-translate-x-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12 md:mt-0 mt-6 md:mt-0">
+                            <span class="inline-block bg-primary text-white px-4 py-2 rounded-lg font-bold">1933-1936</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 1938年 -->
+                    <div class="relative flex flex-col md:flex-row">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-1 md:order-1">
+                            <span class="inline-block bg-primary text-white px-4 py-2 rounded-lg font-bold">1938</span>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-6 h-6 bg-accent rounded-full transform -translate-x-1/2 md:-translate-x-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12 order-2 md:order-2">
+                            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                                <h3 class="text-xl font-bold text-primary mb-2">麦克唐纳飞行器公司成立</h3>
+                                <p class="text-gray-700">詹姆斯·麦克唐纳离开马丁公司，在密苏里州的圣路易斯附近建立了麦克唐纳飞行器公司。该公司后来成为美国海军的主要飞机供应商，研制了一系列成功的军用飞机。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 1943年 -->
+                    <div class="relative flex flex-col md:flex-row">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                                <h3 class="text-xl font-bold text-primary mb-2">喷气时代的到来</h3>
+                                <p class="text-gray-700">麦克唐纳飞行器公司被选中开发喷气式舰载战斗机。后来，公司制造出FH-1"幻影"，这是世界上第一架作战舰载喷气式飞机，也是第一架时速达到500英里的美国海军飞机。</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-6 h-6 bg-accent rounded-full transform -translate-x-1/2 md:-translate-x-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12 md:mt-0 mt-6 md:mt-0">
+                            <span class="inline-block bg-primary text-white px-4 py-2 rounded-lg font-bold">1943</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 1946-1958年 -->
+                    <div class="relative flex flex-col md:flex-row">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-1 md:order-1">
+                            <span class="inline-block bg-primary text-white px-4 py-2 rounded-lg font-bold">1946-1958</span>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-6 h-6 bg-accent rounded-full transform -translate-x-1/2 md:-translate-x-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12 order-2 md:order-2">
+                            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                                <h3 class="text-xl font-bold text-primary mb-2">民用航空的发展</h3>
+                                <p class="text-gray-700">道格拉斯公司继续推出成功的机型，如1946年的DC-6和1953年的DC-7（道格拉斯公司最后一架螺旋桨民用飞机）。1958年，道格拉斯推出了首款喷气式民用客机DC-8，与波音707展开竞争。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 1967年 -->
+                    <div class="relative flex flex-col md:flex-row">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                                <h3 class="text-xl font-bold text-primary mb-2">麦道公司成立</h3>
+                                <p class="text-gray-700">由于道格拉斯公司在扩展DC-9、DC-8和A-4的生产过程中遇到了资金链问题，道格拉斯公司与麦克唐纳飞行器公司合并，成立了麦道公司。詹姆斯·麦克唐纳出任董事长兼首席执行官。</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-6 h-6 bg-accent rounded-full transform -translate-x-1/2 md:-translate-x-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12 md:mt-0 mt-6 md:mt-0">
+                            <span class="inline-block bg-primary text-white px-4 py-2 rounded-lg font-bold">1967</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 1970-1977年 -->
+                    <div class="relative flex flex-col md:flex-row">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-1 md:order-1">
+                            <span class="inline-block bg-primary text-white px-4 py-2 rounded-lg font-bold">1970-1977</span>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-6 h-6 bg-accent rounded-full transform -translate-x-1/2 md:-translate-x-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12 order-2 md:order-2">
+                            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                                <h3 class="text-xl font-bold text-primary mb-2">DC-10和MD-80系列</h3>
+                                <p class="text-gray-700">1970年，麦道公司开始生产DC-10宽体客机，1971年首架交付。1977年，公司开始推出MD-80系列飞机，这是DC-9的改进型，成为麦道最成功的民用飞机系列之一。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 1984-1988年 -->
+                    <div class="relative flex flex-col md:flex-row">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                                <h3 class="text-xl font-bold text-primary mb-2">扩张与创新</h3>
+                                <p class="text-gray-700">1984年，麦道收购了休斯直升机公司。1986年，麦道开始交付MD-11宽体客机，这是DC-10的改进型。1988年，麦道推出了MD-90系列飞机，采用了更先进的发动机技术。</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-6 h-6 bg-accent rounded-full transform -translate-x-1/2 md:-translate-x-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12 md:mt-0 mt-6 md:mt-0">
+                            <span class="inline-block bg-primary text-white px-4 py-2 rounded-lg font-bold">1984-1988</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 1997年 -->
+                    <div class="relative flex flex-col md:flex-row">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-1 md:order-1">
+                            <span class="inline-block bg-primary text-white px-4 py-2 rounded-lg font-bold">1997</span>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-6 h-6 bg-accent rounded-full transform -translate-x-1/2 md:-translate-x-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12 order-2 md:order-2">
+                            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                                <h3 class="text-xl font-bold text-primary mb-2">与波音合并</h3>
+                                <p class="text-gray-700">由于在民用航空市场的份额持续下降，麦道公司与波音公司通过一个130亿美元的股票交换合并为波音公司。有着76年飞机制造史的麦道公司不复存在，世界航空制造业进入波音和空客两家竞争的时代。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 飞机型号库 -->
+    <section id="models" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary">飞机型号库</h2>
+            
+            <!-- 型号分类标签 -->
+            <div class="flex flex-wrap justify-center mb-8 gap-2">
+                <button class="model-filter active bg-primary text-white px-4 py-2 rounded-full hover:bg-opacity-90 transition-colors" data-filter="all">全部机型</button>
+                <button class="model-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-300 transition-colors" data-filter="civil">民用飞机</button>
+                <button class="model-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-300 transition-colors" data-filter="military">军用飞机</button>
+            </div>
+            
+            <!-- 飞机型号卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- DC-3 -->
+                <div class="model-card civil bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover" data-category="civil">
+                    <div class="relative h-56">
+                        <!-- DC-3飞机图片 -->
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.a01a0fb126b59cf05fa84f1dbe034810?rik=%2b3C3HX%2bsXUhHCg&riu=http%3a%2f%2fbarrieaircraft.com%2fimages%2fdouglas-dc-3-01.jpg&ehk=aVCuN%2bJpsVXY3bGyrpcA2SMmMv3SFsXKWMSiGoV%2beDs%3d&risl=&pid=ImgRaw&r=0" alt="DC-3飞机" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">民用飞机</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-bold text-primary">DC-3</h3>
+                            <span class="text-sm text-gray-500">1936年</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">DC-3是道格拉斯公司最著名的飞机之一，被认为是航空史上最重要的运输机。它的出现彻底改变了航空运输业，使商业航空旅行成为可能。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">双引擎</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">螺旋桨</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">运输机</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <div>
+                                <span class="font-semibold">载客量:</span> 21-32人
+                            </div>
+                            <div>
+                                <span class="font-semibold">航程:</span> 2,400公里
+                            </div>
+                            <div>
+                                <span class="font-semibold">速度:</span> 333公里/小时
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DC-8 -->
+                <div class="model-card civil bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover" data-category="civil">
+                    <div class="relative h-56">
+                        <!-- DC-8飞机图片 -->
+                        <img src="https://cdn.plnspttrs.net/07561/xa-doe-unknown-douglas-dc-8-51_PlanespottersNet_290098_b61e3a8bd6_o.jpg" alt="DC-8飞机" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">民用飞机</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-bold text-primary">DC-8</h3>
+                            <span class="text-sm text-gray-500">1958年</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">DC-8是道格拉斯公司的首款喷气式民用客机，与波音707展开竞争。它采用四引擎设计，可跨洋飞行，标志着道格拉斯公司进入喷气时代。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">四引擎</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">喷气式</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">宽体客机</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <div>
+                                <span class="font-semibold">载客量:</span> 176-277人
+                            </div>
+                            <div>
+                                <span class="font-semibold">航程:</span> 11,070公里
+                            </div>
+                            <div>
+                                <span class="font-semibold">速度:</span> 965公里/小时
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DC-10 -->
+                <div class="model-card civil bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover" data-category="civil">
+                    <div class="relative h-56">
+                        <!-- DC-10飞机图片 -->
+                        <img src="https://cdn.plnspttrs.net/32205/s2-adn-biman-bangladesh-airlines-mcdonnell-douglas-dc-10-30er_PlanespottersNet_740282_84637dba9d_o.jpg" alt="DC-10飞机" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">民用飞机</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-bold text-primary">DC-10</h3>
+                            <span class="text-sm text-gray-500">1970年</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">DC-10是麦道公司生产的三引擎宽体客机，与波音747和洛克希德L-1011竞争。尽管因几次重大空难事件影响了声誉，但DC-10仍然是一款重要的宽体客机。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">三引擎</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">喷气式</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">宽体客机</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <div>
+                                <span class="font-semibold">载客量:</span> 250-380人
+                            </div>
+                            <div>
+                                <span class="font-semibold">航程:</span> 11,580公里
+                            </div>
+                            <div>
+                                <span class="font-semibold">速度:</span> 934公里/小时
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MD-82 -->
+                <div class="model-card civil bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover" data-category="civil">
+                    <div class="relative h-56">
+                        <!-- MD-82飞机图片 -->
+                        <img src="https://cdn.plnspttrs.net/32238/sx-bbv-venus-airlines-mcdonnell-douglas-md-82-dc-9-82_PlanespottersNet_1110629_c5f218628b_o.jpg" alt="MD-82飞机" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">民用飞机</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-bold text-primary">MD-82</h3>
+                            <span class="text-sm text-gray-500">1981年</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">MD-82是MD-80系列的改进型，安装推力更大的JT8D-217发动机，适于高温高原地区使用。1985年，中国上海飞机公司与麦道公司签订合同，在上海总装制造25架MD-82。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">双引擎</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">喷气式</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">窄体客机</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <div>
+                                <span class="font-semibold">载客量:</span> 155-172人
+                            </div>
+                            <div>
+                                <span class="font-semibold">航程:</span> 3,700公里
+                            </div>
+                            <div>
+                                <span class="font-semibold">速度:</span> 925公里/小时
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MD-11 -->
+                <div class="model-card civil bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover" data-category="civil">
+                    <div class="relative h-56">
+                        <!-- MD-11飞机图片 -->
+                        <img src="https://cdn.plnspttrs.net/16376/n602fe-fedex-express-mcdonnell-douglas-md-11-f_PlanespottersNet_1481326_aff9af2832_o.jpg" alt="MD-11飞机" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">民用飞机</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-bold text-primary">MD-11</h3>
+                            <span class="text-sm text-gray-500">1990年</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">MD-11是DC-10的改进型，机身加长了5.67米，采用了更先进的航空电子设备和发动机技术。尽管在市场上不如预期成功，但MD-11在货运领域仍然有一定的市场份额。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">三引擎</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">喷气式</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">宽体客机</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <div>
+                                <span class="font-semibold">载客量:</span> 285-410人
+                            </div>
+                            <div>
+                                <span class="font-semibold">航程:</span> 12,270公里
+                            </div>
+                            <div>
+                                <span class="font-semibold">速度:</span> 945公里/小时
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MD-90 -->
+                <div class="model-card civil bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover" data-category="civil">
+                    <div class="relative h-56">
+                        <!-- MD-90飞机图片 -->
+                        <img src="https://cdn.plnspttrs.net/14639/n904da-delta-air-lines-mcdonnell-douglas-md-90-30_PlanespottersNet_1154526_31f5a68822_o.jpg" alt="MD-90飞机" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">民用飞机</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-bold text-primary">MD-90</h3>
+                            <span class="text-sm text-gray-500">1988年</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">MD-90是麦道公司推出的最后一款新机型，采用了普惠公司的V2500高涵道比涡扇发动机，具有更好的燃油效率和更低的噪音。MD-90也是中国与麦道合作生产的机型之一。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">双引擎</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">喷气式</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">窄体客机</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <div>
+                                <span class="font-semibold">载客量:</span> 153-172人
+                            </div>
+                            <div>
+                                <span class="font-semibold">航程:</span> 4,400公里
+                            </div>
+                            <div>
+                                <span class="font-semibold">速度:</span> 930公里/小时
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- F-4 鬼怪II -->
+                <div class="model-card military bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover" data-category="military">
+                    <div class="relative h-56">
+                        <!-- F-4鬼怪II战斗机图片 -->
+                        <img src="https://p3.itc.cn/q_70,a_auto,c_cut,x_150,y_0,w_1620,h_1080/images01/20210923/8b29e033efc04af89cdf0ad667c8be85.jpeg" alt="F-4鬼怪II战斗机" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold">军用飞机</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-bold text-primary">F-4 鬼怪II</h3>
+                            <span class="text-sm text-gray-500">1958年</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">F-4鬼怪II是麦克唐纳公司研制的双座双发全天候远程超音速截击机/战斗轰炸机，是美国海军和空军在越南战争中的主力战斗机，也是美国航空史上最成功的战斗机之一。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">双引擎</span>
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">喷气式</span>
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">战斗机</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <div>
+                                <span class="font-semibold">乘员:</span> 2人
+                            </div>
+                            <div>
+                                <span class="font-semibold">航程:</span> 2,600公里
+                            </div>
+                            <div>
+                                <span class="font-semibold">速度:</span> 2,414公里/小时
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- F-15 鹰式战斗机 -->
+                <div class="model-card military bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover" data-category="military">
+                    <div class="relative h-56">
+                        <!-- F-15鹰式战斗机图片 -->
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.c0b5a7cfc28f23e344ae5b0f68545658?rik=VWAZzxz0cGAdOw&riu=http%3a%2f%2fn.sinaimg.cn%2fsinakd20108%2f300%2fw1620h1080%2f20230115%2f557e-576fb7d00c8242780e9efa9b741bfad9.jpg&ehk=SV5Q6siMfQmD6yTtccRP1pe0pTGiE%2fe3WzgyTseDJWc%3d&risl=&pid=ImgRaw&r=0" alt="F-15鹰式战斗机" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold">军用飞机</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-bold text-primary">F-15 鹰式战斗机</h3>
+                            <span class="text-sm text-gray-500">1974年</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">F-15鹰式战斗机是麦道公司研制的双引擎、全天候、高机动性空中优势战斗机。F-15被认为是冷战时期最成功的战斗机之一，至今仍在多个国家的空军中服役。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">双引擎</span>
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">喷气式</span>
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">战斗机</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <div>
+                                <span class="font-semibold">乘员:</span> 1人
+                            </div>
+                            <div>
+                                <span class="font-semibold">航程:</span> 5,745公里
+                            </div>
+                            <div>
+                                <span class="font-semibold">速度:</span> 2,655公里/小时
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- F/A-18 大黄蜂战斗攻击机 -->
+                <div class="model-card military bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover" data-category="military">
+                    <div class="relative h-56">
+                        <!-- F/A-18大黄蜂战斗攻击机图片 -->
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.c60caea905f5292f0b2adb6a583648f0?rik=SZzOrevM7pbOQQ&riu=http%3a%2f%2fwww.iairforce.com%2fsites%2fwebfiles%2fstyles%2fnode_gallery_display%2fpublic%2fnode_gallery%2f201309%2fF-18-Image-019g.jpg%3fitok%3dg6hqq02Z&ehk=4YXmBRnkfzeAKW%2boB2ELd1eBNsrElFI0ngHE%2fH%2fC4m0%3d&risl=&pid=ImgRaw&r=0" alt="F/A-18大黄蜂战斗攻击机" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold">军用飞机</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-bold text-primary">F/A-18 大黄蜂</h3>
+                            <span class="text-sm text-gray-500">1975年</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">F/A-18大黄蜂是麦道公司与诺斯罗普公司联合研制的双引擎、全天候、多用途战斗攻击机，主要用于美国海军和海军陆战队，是美国航母舰载机的主力机型之一。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">双引擎</span>
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">喷气式</span>
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">战斗攻击机</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <div>
+                                <span class="font-semibold">乘员:</span> 1-2人
+                            </div>
+                            <div>
+                                <span class="font-semibold">航程:</span> 3,330公里
+                            </div>
+                            <div>
+                                <span class="font-semibold">速度:</span> 1,915公里/小时
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 麦道的经验与教训 -->
+    <section id="legacy" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary">麦道的经验与教训</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- 麦道的经验 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                        <i class="fa fa-line-chart text-accent mr-2"></i>
+                        麦道的经验
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold">喷气式舰载战斗机</h4>
+                                <p class="text-gray-700">麦克唐纳公司研制的FH-1"幻影"是世界上第一架作战舰载喷气式飞机，开创了海军航空的新纪元。</p>
+                            </div>
+                        </li>
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold">三引擎宽体客机设计</h4>
+                                <p class="text-gray-700">DC-10和MD-11采用了独特的三引擎设计，在特定时期为远程飞行提供了可靠的解决方案。</p>
+                            </div>
+                        </li>
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold">高机动性战斗机</h4>
+                                <p class="text-gray-700">F-15"鹰"式战斗机以其卓越的机动性和空战能力，成为冷战时期空中优势的象征。</p>
+                            </div>
+                        </li>
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold">短距起降技术</h4>
+                                <p class="text-gray-700">麦道在多种机型中采用了先进的短距起降技术，提高了飞机在复杂环境下的适应性。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 麦道的教训 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                        <i class="fa fa-exclamation-triangle text-accent mr-2"></i>
+                        麦道的教训
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+                        <div class="border-l-4 border-accent pl-4">
+                            <h4 class="font-semibold mb-2">资金链管理</h4>
+                            <p class="text-gray-700">道格拉斯公司的衰败，很重要的一点是由于没有采取严格的现金流紧缩措施，没能预计到飞机成本的快速增长，背上了沉重的债务，最后到了无法控制的地步。</p>
+                        </div>
+                        <div class="border-l-4 border-accent pl-4">
+                            <h4 class="font-semibold mb-2">产品安全与声誉</h4>
+                            <p class="text-gray-700">DC-10系列飞机发生的多起重大空难事件，严重影响了麦道公司的声誉，尽管有些事故并非飞机设计问题，但仍对公司造成了不可挽回的损失。</p>
+                        </div>
+                        <div class="border-l-4 border-accent pl-4">
+                            <h4 class="font-semibold mb-2">市场适应能力</h4>
+                            <p class="text-gray-700">麦道在面对石油危机和市场变化时，未能及时调整产品策略，继续生产高油耗的三引擎飞机，而竞争对手则推出了更经济的双引擎飞机。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 市场份额图表 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-xl font-bold text-primary mb-6 text-center">1970-1997年全球民用飞机市场份额变化</h3>
+                <div class="h-80">
+                    <canvas id="marketShareChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 中国引进麦道飞机的历史 -->
+    <section id="china-introduction" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary">中国引进麦道飞机的历史</h2>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-10">
+                <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                    <i class="fa fa-globe text-accent mr-2"></i>
+                    麦道与中国的合作历程
+                </h3>
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-2/3 md:pr-8 mb-6 md:mb-0">
+                        <p class="text-gray-700 mb-4">麦道公司与中国有着密切的合作关系。1985年4月，麦道公司与上海航空工业公司、中国航空器材公司签署《合作生产MD-82及其派生型飞机、联合研制先进技术支线飞行和补偿贸易总协议》及五个分协议。</p>
+                        <p class="text-gray-700 mb-4">1987年，第一架在上海总装的MD-82飞机成功试飞，至1991年共完成25架MD-82的总装。1990年，双方再次达成协议，在上海总装制造5架MD-82和5架MD-83返销美国。</p>
+                        <p class="text-gray-700">此外，麦道还与中国合作生产了MD-90飞机，并计划联合研制MD-95（后来的波音717）。这些合作对中国航空工业的发展起到了积极的推动作用。</p>
+                    </div>
+                    <div class="md:w-1/3">
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-3 text-center">麦道在中国的主要合作项目</h4>
+                            <ul class="space-y-2">
+                                <li class="flex justify-between">
+                                    <span>MD-82总装生产</span>
+                                    <span class="font-semibold">25架</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>MD-83总装生产</span>
+                                    <span class="font-semibold">5架</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>MD-90合作生产</span>
+                                    <span class="font-semibold">2架</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>MD-95联合研制</span>
+                                    <span class="font-semibold">未完成</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-6 rounded-lg shadow-lg mb-10">
+                <p class="text-gray-700 mb-4">中国民航业与麦道公司的合作始于20世纪70年代末，持续至90年代末，这段合作不仅是中国民航发展的重要组成部分，也是中国航空工业走向国际合作的重要尝试。</p>
+                <p class="text-gray-700">中国引进的麦道飞机主要包括DC-9、MD-80系列、MD-90和少量DC-10，这些飞机在特定历史时期为中国民航的发展做出了重要贡献。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="relative h-64">
+                        <!-- 中国民航MD-82飞机图片 -->
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.b8c420ed27d8e9ef342a70011af07767?rik=KSjIWUB%2bXjrmJg&riu=http%3a%2f%2fn.sinaimg.cn%2ffinance%2fcrawl%2f116%2fw550h366%2f20180816%2fb3FE-fzrwica0968021.jpg&ehk=3FIRVhwuvtsW3GrriZZvh919wjwGuQw%2foGxC66Fqixw%3d&risl=&pid=ImgRaw&r=0" alt="中国民航MD-82飞机" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                        <h3 class="absolute bottom-4 left-4 text-2xl font-bold text-white text-shadow">MD-80系列在中国</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 mb-4">MD-80系列是中国引进数量最多、影响最深远的麦道飞机。1985年，中国与麦道签订协议，在上海总装生产25架MD-82飞机，这是中国民航工业首次大规模与西方航空企业合作生产先进客机。</p>
+                        <p class="text-gray-700 mb-4">1987年7月2日，第一架上海总装的MD-82飞机（B-2101）首飞成功，同年12月交付中国东方航空公司使用。这批飞机主要配备东航和北方航空公司。</p>
+                        <p class="text-gray-700">MD-82飞机适应中国多数机场条件，特别是其良好的高温高原性能，使其在西安、成都等地区得到广泛使用。最后一架MD-82于2008年退出中国民航客运市场。</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="relative h-64">
+                        <!-- 中国民航MD-90飞机图片 -->
+                        <img src="https://n.sinaimg.cn/translate/515/w800h515/20191007/6f8e-ifrwayw4321042.jpg" alt="中国民航MD-90飞机" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                        <h3 class="absolute bottom-4 left-4 text-2xl font-bold text-white text-shadow">MD-90的合作生产</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 mb-4">1992年，中国与麦道公司签订合作生产20架MD-90飞机的协议，这是中国当时最大的航空合作项目之一。MD-90采用了更先进的V2500发动机，燃油效率比MD-82提高了15%。</p>
+                        <p class="text-gray-700 mb-4">上海航空工业（集团）公司负责MD-90的总装生产，国产化率计划达到70%。1999年10月28日，第一架中国组装的MD-90（B-2251）首飞成功，交付中国北方航空公司。</p>
+                        <p class="text-gray-700">然而，由于1997年麦道被波音收购，MD-90项目受到影响，最终仅完成2架飞机的生产。这两架飞机一直在中国北方航空（后并入南方航空）服役至2011年。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-center mb-8 text-primary">中国各航空公司引进的麦道飞机</h3>
+            
+            <div class="overflow-x-auto mb-10">
+                <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th class="py-3 px-6 text-left">航空公司</th>
+                            <th class="py-3 px-6 text-left">引进机型</th>
+                            <th class="py-3 px-6 text-left">数量</th>
+                            <th class="py-3 px-6 text-left">引进年代</th>
+                            <th class="py-3 px-6 text-left">退役时间</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-6">中国东方航空公司</td>
+                            <td class="py-4 px-6">MD-82、MD-83</td>
+                            <td class="py-4 px-6">15架</td>
+                            <td class="py-4 px-6">1987-1992</td>
+                            <td class="py-4 px-6">2008-2010</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-6">中国北方航空公司</td>
+                            <td class="py-4 px-6">MD-82、MD-83、MD-90</td>
+                            <td class="py-4 px-6">12架</td>
+                            <td class="py-4 px-6">1988-1999</td>
+                            <td class="py-4 px-6">2009-2011</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-6">中国国际航空公司</td>
+                            <td class="py-4 px-6">DC-10-30</td>
+                            <td class="py-4 px-6">2架</td>
+                            <td class="py-4 px-6">1980年代初</td>
+                            <td class="py-4 px-6">1999年</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-6">中国西北航空公司</td>
+                            <td class="py-4 px-6">MD-82、MD-83</td>
+                            <td class="py-4 px-6">6架</td>
+                            <td class="py-4 px-6">1989-1993</td>
+                            <td class="py-4 px-6">2007-2009</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-6">四川航空公司</td>
+                            <td class="py-4 px-6">MD-82、MD-83</td>
+                            <td class="py-4 px-6">5架</td>
+                            <td class="py-4 px-6">1990-1994</td>
+                            <td class="py-4 px-6">2008-2011</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-6">中国南方航空公司</td>
+                            <td class="py-4 px-6">MD-11F（货运）</td>
+                            <td class="py-4 px-6">2架</td>
+                            <td class="py-4 px-6">1990年代末</td>
+                            <td class="py-4 px-6">2016年</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="bg-primary bg-opacity-10 p-6 rounded-lg">
+                <h4 class="text-xl font-bold text-primary mb-4">麦道飞机对中国民航的影响</h4>
+                <ul class="space-y-3">
+                    <li class="flex">
+                        <i class="fa fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <p class="text-gray-700">推动了中国民航机队的现代化，在波音737和空客A320大规模引进前，MD-80系列是中国民航的主力机型之一</p>
+                    </li>
+                    <li class="flex">
+                        <i class="fa fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <p class="text-gray-700">通过合作生产，培养了一批航空制造人才，积累了大型民用客机的总装经验</p>
+                    </li>
+                    <li class="flex">
+                        <i class="fa fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <p class="text-gray-700">为中国航空工业后续的国际合作奠定了基础，积累了供应链管理经验</p>
+                    </li>
+                    <li class="flex">
+                        <i class="fa fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <p class="text-gray-700">MD-82/83的高温高原性能适合中国地理环境，有效提升了中国西部地区的航空运输能力</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 麦道历史上的重大事故 -->
+    <section id="accidents" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary">麦道历史上的重大事故</h2>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-10">
+                <p class="text-gray-700 mb-4">麦道公司的部分机型，尤其是DC-10，曾发生过多起造成重大人员伤亡的空难事故，这些事故不仅带来了巨大的人员损失，也对麦道公司的声誉和市场地位造成了严重影响。</p>
+                <p class="text-gray-700">需要说明的是，许多事故是由操作失误、维护不当或外部因素引起，并非飞机设计缺陷。但连续发生的事故确实让公众对麦道某些机型的安全性产生了担忧。</p>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- 1974年土耳其航空981号班机 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="md:flex">
+                        <div class="md:w-1/3 relative h-64 md:h-auto">
+                            <!-- 土耳其航空981号班机事故图片 -->
+                            <img src="https://bkimg.cdn.bcebos.com/pic/203fb80e7bec54e788dd96a2b0389b504fc26a5d?x-bce-process=image/format,f_auto/watermark,image_d2F0ZXIvYmFpa2UyNzI,g_7,xp_5,yp_5,P_20/resize,m_lfit,limit_1,h_1080" alt="土耳其航空981号班机事故" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold">最严重事故之一</div>
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <div class="flex flex-wrap justify-between items-start mb-4">
+                                <h3 class="text-xl font-bold text-primary">1974年土耳其航空981号班机事故</h3>
+                                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium mt-1">1974年3月3日</span>
+                            </div>
+                            <p class="text-gray-700 mb-4">这是DC-10型客机发生的最严重事故，也是航空史上最严重的空难之一。一架土耳其航空的DC-10-10型客机（注册号TC-JAV）从巴黎戴高乐机场起飞后不久，因货舱门设计缺陷导致货舱门脱落，造成机舱失压，地板坍塌，控制钢缆被切断，飞机失控坠毁在巴黎郊区的森林中。</p>
+                            <div class="flex flex-wrap gap-4 mb-4">
+                                <div>
+                                    <span class="text-sm text-gray-500">机型</span>
+                                    <p class="font-semibold">DC-10-10</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-500">死亡人数</span>
+                                    <p class="font-semibold">346人（无人生还）</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-500">事故原因</span>
+                                    <p class="font-semibold">货舱门设计缺陷</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">事故调查发现，DC-10的货舱门锁闭机构存在设计缺陷，在某些情况下会显示门已关闭但实际未锁紧。事故后，全球DC-10停飞进行检查和改装，麦道公司也因此面临巨额赔偿和声誉损失。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 1979年美国航空191号班机 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="md:flex">
+                        <div class="md:w-1/3 relative h-64 md:h-auto">
+                            <!-- 美国航空191号班机事故图片 -->
+                            <img src="https://bkimg.cdn.bcebos.com/pic/d0c8a786c9177f3e67097e1c9c872cc79f3df8dcf8c3?x-bce-process=image/format,f_auto/watermark,image_d2F0ZXIvYmFpa2UyNzI,g_7,xp_5,yp_5,P_20/resize,m_lfit,limit_1,h_1080" alt="美国航空191号班机事故" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold">美国史上最严重空难</div>
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <div class="flex flex-wrap justify-between items-start mb-4">
+                                <h3 class="text-xl font-bold text-primary">1979年美国航空191号班机事故</h3>
+                                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium mt-1">1979年5月25日</span>
+                            </div>
+                            <p class="text-gray-700 mb-4">美国航空191号班机是一架DC-10-10型客机（注册号N110AA），执行从芝加哥奥黑尔国际机场飞往洛杉矶的航班。飞机在起飞时，左侧引擎突然脱落，导致液压系统损坏和控制系统失效，飞机失速坠毁在机场附近的开阔地。</p>
+                            <div class="flex flex-wrap gap-4 mb-4">
+                                <div>
+                                    <span class="text-sm text-gray-500">机型</span>
+                                    <p class="font-semibold">DC-10-10</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-500">死亡人数</span>
+                                    <p class="font-semibold">273人（无人生还）</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-500">事故原因</span>
+                                    <p class="font-semibold">引擎维修不当导致脱落</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">调查显示，事故是由于维修人员采用了不正确的引擎拆卸和安装程序，导致引擎支架疲劳断裂。尽管这是维修失误造成的事故，但再次引发了公众对DC-10安全性的质疑，美国联邦航空局下令所有DC-10停飞检查。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 1989年美国联合航空232号班机 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="md:flex">
+                        <div class="md:w-1/3 relative h-64 md:h-auto">
+                            <!-- 美国联合航空232号班机事故图片 -->
+                            <img src="https://bkimg.cdn.bcebos.com/pic/54fbb2fb43166d224f4ae8e511731ef790529822743b?x-bce-process=image/format,f_auto/watermark,image_d2F0ZXIvYmFpa2UyNzI,g_7,xp_5,yp_5,P_20/resize,m_lfit,limit_1,h_1080" alt="美国联合航空232号班机事故" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold">成功迫降案例</div>
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <div class="flex flex-wrap justify-between items-start mb-4">
+                                <h3 class="text-xl font-bold text-primary">1989年美国联合航空232号班机事故</h3>
+                                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium mt-1">1989年7月19日</span>
+                            </div>
+                            <p class="text-gray-700 mb-4">联合航空232号班机是一架DC-10-10型客机（注册号N1819U），执行从丹佛到芝加哥的航班。飞行途中，飞机尾部引擎发生爆炸，导致所有液压系统失效，飞机完全失去控制。机组人员通过调整剩余两台引擎的推力进行转向和升降控制，最终在艾奥瓦州苏城机场迫降。</p>
+                            <div class="flex flex-wrap gap-4 mb-4">
+                                <div>
+                                    <span class="text-sm text-gray-500">机型</span>
+                                    <p class="font-semibold">DC-10-10</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-500">伤亡情况</span>
+                                    <p class="font-semibold">111人死亡，185人生还</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-500">事故原因</span>
+                                    <p class="font-semibold">引擎零件疲劳断裂</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">这起事故被认为是航空史上最成功的紧急迫降之一，尽管飞机损毁严重，但在完全失去液压控制的情况下，机组人员通过创新的控制方法挽救了大部分乘客的生命。事故后，麦道公司改进了引擎设计和液压系统冗余。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 1991年尼日利亚航空2120号班机 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="md:flex">
+                        <div class="md:w-1/3 relative h-64 md:h-auto">
+                            <!-- 尼日利亚航空2120号班机事故图片 -->
+                            <img src="https://bkimg.cdn.bcebos.com/pic/03087bf40ad162d99066eb4216dfa9ec8b13cde0?x-bce-process=image/format,f_auto/watermark,image_d2F0ZXIvYmFpa2UyNzI,g_7,xp_5,yp_5,P_20/resize,m_lfit,limit_1,h_1080" alt="尼日利亚航空2120号班机事故" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold">全机焚毁</div>
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <div class="flex flex-wrap justify-between items-start mb-4">
+                                <h3 class="text-xl font-bold text-primary">1991年尼日利亚航空2120号班机事故</h3>
+                                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium mt-1">1991年7月11日</span>
+                            </div>
+                            <p class="text-gray-700 mb-4">尼日利亚航空2120号班机是一架DC-8-61型客机（注册号5N-ANA），准备从沙特阿拉伯利雅得国际机场起飞前往尼日利亚卡诺。在地面滑行时，飞机轮胎过热起火，火势迅速蔓延至机身，最终导致飞机完全焚毁。</p>
+                            <div class="flex flex-wrap gap-4 mb-4">
+                                <div>
+                                    <span class="text-sm text-gray-500">机型</span>
+                                    <p class="font-semibold">DC-8-61</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-500">死亡人数</span>
+                                    <p class="font-semibold">261人（无人生还）</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-500">事故原因</span>
+                                    <p class="font-semibold">轮胎过热起火，疏散缓慢</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">调查发现，事故是由于飞机轮胎维护不当导致过热起火，而机组人员和地面人员的应急处置不当，加上乘客携带过多手提行李阻碍疏散通道，导致了这起悲剧。这是DC-8机型发生的最严重事故。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2000年阿拉斯加航空261号班机 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="md:flex">
+                        <div class="md:w-1/3 relative h-64 md:h-auto">
+                            <!-- 阿拉斯加航空261号班机事故图片 -->
+                            <img src="https://bkimg.cdn.bcebos.com/pic/b151f8198618367ac316a4b628738bd4b31ce53a?x-bce-process=image/format,f_auto/watermark,image_d2F0ZXIvYmFpa2UyNzI,g_7,xp_5,yp_5,P_20/resize,m_lfit,limit_1,h_1080" alt="阿拉斯加航空261号班机事故" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold">机械故障</div>
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <div class="flex flex-wrap justify-between items-start mb-4">
+                                <h3 class="text-xl font-bold text-primary">2000年阿拉斯加航空261号班机事故</h3>
+                                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium mt-1">2000年1月31日</span>
+                            </div>
+                            <p class="text-gray-700 mb-4">阿拉斯加航空261号班机是一架MD-83型客机（注册号N963AS），执行从墨西哥巴亚尔塔港到美国西雅图的航班。飞行途中，飞机水平安定面的调节螺杆因缺乏维护而失效，导致飞机失去俯仰控制，最终坠入加利福尼亚州附近的太平洋。</p>
+                            <div class="flex flex-wrap gap-4 mb-4">
+                                <div>
+                                    <span class="text-sm text-gray-500">机型</span>
+                                    <p class="font-semibold">MD-83</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-500">死亡人数</span>
+                                    <p class="font-semibold">88人（无人生还）</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-500">事故原因</span>
+                                    <p class="font-semibold">维护不当导致机械故障</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">调查发现，事故的直接原因是航空公司未能按照规定对水平安定面的调节螺杆进行定期润滑和检查，导致螺杆过度磨损并最终失效。这起事故促使航空业加强了对类似部件的维护要求和检查频率。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 bg-gray-100 p-6 rounded-lg">
+                <h4 class="text-xl font-bold text-primary mb-4">事故带来的行业影响</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h5 class="font-semibold mb-2 flex items-center">
+                            <i class="fa fa-shield text-primary mr-2"></i>安全标准提升
+                        </h5>
+                        <p class="text-gray-700">麦道飞机发生的多起事故推动了全球航空安全标准的提升，包括更严格的维护要求、更完善的设计审查流程和更严格的适航认证标准。</p>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-2 flex items-center">
+                            <i class="fa fa-cogs text-primary mr-2"></i>设计改进
+                        </h5>
+                        <p class="text-gray-700">事故后，麦道公司对相关机型进行了多项设计改进，包括货舱门锁闭机构、液压系统冗余设计和引擎固定装置等，提高了飞机的安全性。</p>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-2 flex items-center">
+                            <i class="fa fa-users text-primary mr-2"></i>机组培训加强
+                        </h5>
+                        <p class="text-gray-700">特别是联合航空232号班机事故后，航空公司和培训机构更加重视机组人员在极端情况下的应急处置能力和非常规操作训练。</p>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-2 flex items-center">
+                            <i class="fa fa-line-chart text-primary mr-2"></i>市场竞争变化
+                        </h5>
+                        <p class="text-gray-700">连续的事故使麦道公司的市场声誉受损，为民用航空市场的竞争对手（尤其是波音和空客）提供了机会，间接影响了全球民航制造业的格局。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-primary text-white py-12">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-plane text-2xl"></i>
+                        <span class="text-xl font-bold">麦道飞机历史</span>
+                    </div>
+                    <p class="mt-2 text-gray-300">探索麦道公司76年的辉煌与传奇</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#founders" class="hover:text-secondary transition-colors">
+                        <i class="fa fa-user-circle text-xl"></i>
+                    </a>
+                    <a href="#timeline" class="hover:text-secondary transition-colors">
+                        <i class="fa fa-clock-o text-xl"></i>
+                    </a>
+                    <a href="#models" class="hover:text-secondary transition-colors">
+                        <i class="fa fa-plane text-xl"></i>
+                    </a>
+                    <a href="#legacy" class="hover:text-secondary transition-colors">
+                        <i class="fa fa-history text-xl"></i>
+                    </a>
+                    <a href="#china-introduction" class="hover:text-secondary transition-colors">
+                        <i class="fa fa-map-marker text-xl"></i>
+                    </a>
+                    <a href="#accidents" class="hover:text-secondary transition-colors">
+                        <i class="fa fa-exclamation-triangle text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <hr class="border-gray-700 my-8">
+            <div class="text-center text-gray-400">
+                <p>© 2025 民航性能小学徒 | 麦道飞机历史专题</p>
+                <p class="mt-2 text-sm">本网页仅供教育目的，所有内容和图片均来自公开资料</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-accent text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 如果是移动端，点击后关闭菜单
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // 返回顶部按钮
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 飞机型号筛选
+        document.querySelectorAll('.model-filter').forEach(button => {
+            button.addEventListener('click', function() {
+                // 更新按钮样式
+                document.querySelectorAll('.model-filter').forEach(btn => {
+                    btn.classList.remove('active', 'bg-primary', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                this.classList.add('active', 'bg-primary', 'text-white');
+                this.classList.remove('bg-gray-200', 'text-gray-700');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                // 筛选卡片
+                document.querySelectorAll('.model-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 市场份额图表
+        window.addEventListener('load', function() {
+            const ctx = document.getElementById('marketShareChart')?.getContext('2d');
+            if (ctx) {
+                const marketShareChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['1970', '1975', '1980', '1985', '1990', '1995', '1997'],
+                        datasets: [
+                            {
+                                label: '波音',
+                                data: [43, 45, 54, 60, 62, 65, 70],
+                                borderColor: '#0a2463',
+                                backgroundColor: 'rgba(10, 36, 99, 0.1)',
+                                borderWidth: 2,
+                                tension: 0.3,
+                                fill: true
+                            },
+                            {
+                                label: '麦道',
+                                data: [31, 28, 22, 18, 15, 10, 0],
+                                borderColor: '#d8315b',
+                                backgroundColor: 'rgba(216, 49, 91, 0.1)',
+                                borderWidth: 2,
+                                tension: 0.3,
+                                fill: true
+                            },
+                            {
+                                label: '空客',
+                                data: [0, 5, 12, 18, 20, 23, 28],
+                                borderColor: '#3e92cc',
+                                backgroundColor: 'rgba(62, 146, 204, 0.1)',
+                                borderWidth: 2,
+                                tension: 0.3,
+                                fill: true
+                            },
+                            {
+                                label: '其他',
+                                data: [26, 22, 12, 4, 3, 2, 2],
+                                borderColor: '#718096',
+                                backgroundColor: 'rgba(113, 128, 150, 0.1)',
+                                borderWidth: 2,
+                                tension: 0.3,
+                                fill: true
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            title: {
+                                display: true,
+                                text: '1970-1997年全球民用飞机市场份额变化(%)'
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                title: {
+                                    display: true,
+                                    text: '市场份额(%)'
+                                }
+                            },
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: '年份'
+                                }
+                            }
+                        },
+                        interaction: {
+                            mode: 'nearest',
+                            axis: 'x',
+                            intersect: false
+                        }
+                    }
+                });
+            }
+        });
+        
+        // 滚动动画
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.card-hover');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - 100) {
+                    element.classList.add('animate-fade-in');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
